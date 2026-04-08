@@ -1,0 +1,242 @@
+:root {
+  --sidebar-w: 240px;
+  --primary: #3498db;
+  --secondary: #2ecc71;
+  --bg: #f5f7fa;
+  --header-bg: #ffffff;
+  --sidebar-bg: #2c3e50;
+  --sidebar-text: #bdc3c7;
+  --sidebar-active: #ffffff;
+  --text-main: #2c3e50;
+  --text-sub: #7f8c8d;
+  --card-bg: #ffffff;
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-main);
+}
+
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.logo h2 {
+  margin: 0;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.logo span {
+  color: var(--secondary);
+}
+
+.logo p {
+  margin: 0.2rem 0 0;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar nav a {
+  color: inherit;
+  text-decoration: none;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.sidebar nav a:hover {
+  background-color: rgba(255,255,255,0.05);
+  color: var(--sidebar-active);
+}
+
+.sidebar nav a.active {
+  background-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-header {
+  height: 70px;
+  background-color: var(--header-bg);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  z-index: 10;
+}
+
+.main-header h1 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.avatar {
+  background-color: var(--secondary);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-left: 5px solid #bdc3c7;
+}
+
+.stat-card.pending { border-left-color: #f39c12; }
+.stat-card.progress { border-left-color: #3498db; }
+.stat-card.resolved { border-left-color: #2ecc71; }
+
+.stat-card h3 {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-card .value {
+  margin: 0.5rem 0 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.list-section {
+  padding: 0 2rem 2rem;
+  flex: 1;
+}
+
+.filters {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.filters button {
+  background: white;
+  border: 1px solid rgba(0,0,0,0.05);
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  transition: all 0.2s;
+}
+
+.filters button:hover {
+  background: #f8f9fa;
+}
+
+.filters button.active {
+  background: var(--text-main);
+  color: white;
+  border-color: var(--text-main);
+}
+
+.complaints-table {
+  width: 100%;
+  background: white;
+  border-radius: var(--radius);
+  border-collapse: collapse;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.complaints-table th, .complaints-table td {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.complaints-table th {
+  background-color: #f8f9fa;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-sub);
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-badge.pending { background-color: #fff9db; color: #f08c00; }
+.status-badge.in_progress { background-color: #e7f5ff; color: #1971c2; }
+.status-badge.resolved { background-color: #ebfbee; color: #2f9e44; }
+
+.complaints-table button.small {
+  padding: 4px 12px;
+  margin-right: 0.5rem;
+  font-size: 0.8rem;
+  border: 1px solid rgba(0,0,0,0.1);
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.complaints-table button.small.primary {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
