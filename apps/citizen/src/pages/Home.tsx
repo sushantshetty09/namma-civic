@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { AlertTriangle, CheckCircle2, Clock, MapPin, ArrowRight } from 'lucide-react';
+import { PlusCircle, AlertTriangle, CheckCircle2, Clock, MapPin, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Home: React.FC = () => {
@@ -118,7 +117,5 @@ const ActivityItem = ({ title, status, date, icon, statusColor }: any) => (
     </div>
   </div>
 );
-
-import { PlusCircle } from 'lucide-react';
 
 export default Home;

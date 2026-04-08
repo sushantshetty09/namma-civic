@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, MapPin, Send, AlertCircle, CheckCircle2, Loader2, X } from 'lucide-react';
+import { Camera, MapPin, Send, CheckCircle2, Loader2, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const Report: React.FC = () => {
@@ -12,8 +12,9 @@ const Report: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setImage(e.target.files[0]);
+    const file = e.target.files?.[0];
+    if (file) {
+      setImage(file);
       setAnalyzing(true);
       setTimeout(() => setAnalyzing(false), 2000);
     }
@@ -67,12 +68,12 @@ const Report: React.FC = () => {
                 </button>
               </>
             ) : (
-              <label className="w-full h-full flex flex-col items-center justify-center cursor-pointer group">
+              <label htmlFor="image-upload-input" className="w-full h-full flex flex-col items-center justify-center cursor-pointer group">
                 <div className="w-16 h-16 bg-primary/10 rounded-3xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-300">
                   <Camera size={28} />
                 </div>
                 <p className="mt-4 font-bold text-slate-500">Tap to Capture Photo</p>
-                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+                <input id="image-upload-input" type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
               </label>
             )}
           </div>
@@ -96,10 +97,10 @@ const Report: React.FC = () => {
         {/* Details Form */}
         <div className="glass-card p-6 space-y-6">
           <div className="space-y-2">
-            <label className="text-xs font-black text-slate-400 uppercase tracking-widest">
+            <label htmlFor="issue-category" className="text-xs font-black text-slate-400 uppercase tracking-widest">
               Issue Category
             </label>
-            <select className="input-field appearance-none bg-no-repeat bg-[right_1rem_center] bg-[length:1em_1em] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWpvaW50PSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMTkgOWwtNyA3LTctNyIvPjwvc3ZnPg==')]">
+            <select id="issue-category" className="input-field appearance-none bg-no-repeat bg-[right_1rem_center] bg-[length:1em_1em] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWpvaW50PSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMTkgOWwtNyA3LTctNyIvPjwvc3ZnPg==')]">
               <option>Garbage Dump</option>
               <option>Pothole</option>
               <option>Water Leakage</option>
@@ -109,11 +110,12 @@ const Report: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-black text-slate-400 uppercase tracking-widest">
+            <label htmlFor="location-input" className="text-xs font-black text-slate-400 uppercase tracking-widest">
               Location
             </label>
             <div className="relative">
               <input 
+                id="location-input"
                 type="text" 
                 placeholder="Detecting location..." 
                 value={location || ''}
@@ -132,10 +134,11 @@ const Report: React.FC = () => {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-black text-slate-400 uppercase tracking-widest">
+            <label htmlFor="description-input" className="text-xs font-black text-slate-400 uppercase tracking-widest">
               Description
             </label>
             <textarea 
+              id="description-input"
               rows={3} 
               placeholder="Tell us more about the issue..." 
               className="input-field resize-none"
