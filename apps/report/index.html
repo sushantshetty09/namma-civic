@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Namma Civic - Report an Issue</title>
+  <link rel="stylesheet" href="../../shared/css/global.css">
+  <meta name="description" content="Report local civic issues in Bengaluru.">
+</head>
+<body>
+  <header class="nc-header">
+    <div class="container">
+      <a href="../../index.html" class="nc-logo">
+        <img src="../../shared/images/logo.svg" alt="Namma Civic Logo">
+        Namma Civic
+      </a>
+      <nav class="nc-nav">
+        <a href="../news/index.html">News</a>
+        <a href="../contacts/index.html">Contacts</a>
+        <a href="./index.html" class="active">Report Issue</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <main>
+      <div class="container animate-in">
+        <div style="max-width: 600px; margin: 0 auto;">
+          <h1 class="t-display" style="margin-bottom: 1rem;">Report a Civic Issue</h1>
+          <p class="t-heading" style="color: var(--nc-muted); font-size: 1.2rem; margin-bottom: 2rem;">Help us keep Bengaluru clean, safe, and beautiful.</p>
+          
+          <div class="nc-card">
+            <form onsubmit="event.preventDefault(); alert('Report submitted successfully! (This is a static site demo)');">
+              
+              <div class="nc-form-group">
+                <label class="nc-label" for="issue-type">Issue Type</label>
+                <select id="issue-type" class="nc-select" required>
+                  <option value="">Select an option</option>
+                  <option value="pothole">Pothole / Bad Road</option>
+                  <option value="streetlight">Broken Streetlight</option>
+                  <option value="garbage">Garbage Dumping</option>
+                  <option value="water">Water Leakage / Sewage</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="nc-form-group">
+                <label class="nc-label" for="location">Location / Landmark</label>
+                <input type="text" id="location" class="nc-input" placeholder="e.g. 15th Cross, JP Nagar" required>
+              </div>
+
+              <div class="nc-form-group">
+                <label class="nc-label" for="description">Detailed Description</label>
+                <textarea id="description" class="nc-textarea" placeholder="Please describe the issue..." required></textarea>
+              </div>
+
+              <div class="nc-form-group">
+                <label class="nc-label" for="photo">Upload Photo (Optional)</label>
+                <input type="file" id="photo" class="nc-input" accept="image/*">
+              </div>
+
+              <button type="submit" class="nc-btn nc-btn--primary" style="width: 100%;">Submit Report</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

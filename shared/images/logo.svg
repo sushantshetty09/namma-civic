@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <g fill="none" fill-rule="evenodd">
+    <!-- Icon/Emblem: Leaves & Civic Structure -->
+    <path fill="#2AB87A" d="M30 10c-8 0-15 4-15 12 0 10 15 28 15 28s15-18 15-28c0-8-7-12-15-12zM30 14c4 0 9 3 9 8 0 7-9 22-9 22s-9-15-9-22c0-5 5-8 9-8z"/>
+    <rect width="18" height="12" x="21" y="22" fill="#1A8F5C" rx="2"/>
+    <path fill="#F7F8FA" d="M25 25h2v4h-2zm4 0h2v4h-2zm4 0h2v4h-2z"/>
+  </g>
+</svg>

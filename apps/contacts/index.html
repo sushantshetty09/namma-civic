@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Namma Civic - Emergency Contacts</title>
+  <link rel="stylesheet" href="../../shared/css/global.css">
+  <meta name="description" content="Local civic contacts for Bengaluru residents.">
+</head>
+<body>
+  <header class="nc-header">
+    <div class="container">
+      <a href="../../index.html" class="nc-logo">
+        <img src="../../shared/images/logo.svg" alt="Namma Civic Logo">
+        Namma Civic
+      </a>
+      <nav class="nc-nav">
+        <a href="../news/index.html">News</a>
+        <a href="./index.html" class="active">Contacts</a>
+        <a href="../report/index.html">Report Issue</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <main>
+      <div class="container animate-in">
+        <h1 class="t-display" style="margin-bottom: 2rem;">Civic Directory</h1>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+          
+          <div class="nc-card animate-in stagger-1">
+            <span class="nc-badge nc-badge--green nc-card__tag">Civic Body</span>
+            <h3 class="nc-card__title">BBMP</h3>
+            <p>Bruhat Bengaluru Mahanagara Palike - for solid waste, potholes, and property tax issues.</p>
+            <div class="nc-card__meta">
+              <span class="nc-status nc-status--pending" style="color:var(--nc-ink);">1533 (Helpline)</span>
+            </div>
+          </div>
+
+          <div class="nc-card animate-in stagger-2">
+            <span class="nc-badge nc-badge--amber nc-card__tag">Power</span>
+            <h3 class="nc-card__title">BESCOM</h3>
+            <p>Bangalore Electricity Supply Company - for power outages, falling trees on lines, and metering.</p>
+            <div class="nc-card__meta">
+              <span class="nc-status nc-status--pending" style="color:var(--nc-ink);">1912 (Toll Free)</span>
+            </div>
+          </div>
+
+          <div class="nc-card animate-in stagger-3">
+            <span class="nc-badge nc-badge--blue nc-card__tag">Water</span>
+            <h3 class="nc-card__title">BWSSB</h3>
+            <p>Bangalore Water Supply and Sewerage Board - for water leaks, contamination, and sewage issues.</p>
+            <div class="nc-card__meta">
+              <span class="nc-status nc-status--pending" style="color:var(--nc-ink);">1916 (Helpline)</span>
+            </div>
+          </div>
+          
+          <div class="nc-card animate-in stagger-4">
+            <span class="nc-badge nc-badge--red nc-card__tag">Emergency</span>
+            <h3 class="nc-card__title">Local Police</h3>
+            <p>Bengaluru City Police - for crime reporting, traffic issues, and immediate emergencies.</p>
+            <div class="nc-card__meta">
+              <span class="nc-status nc-status--pending" style="color:var(--nc-ink);">112 (All Emergencies)</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
